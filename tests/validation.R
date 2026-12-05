@@ -476,6 +476,15 @@ stopifnot(inherits(weighted, "adjmat"),
           binary[1, 2] == 1,
           all(diag(binary) == 0))
 
+## use the same conversion for fitted objects and explicit matrices -----------
+
+fitted.precision <- fit(X = matrix(c(1, 0.4, 0.4, 1), 2))
+stopifnot(identical(prec_to_adj(fitted.precision),
+                    prec_to_adj(fitted.precision$hatOmega)),
+          identical(prec_to_adj(fitted.precision, threshold = 0.2, weighted = FALSE),
+                    prec_to_adj(prec.mat = fitted.precision$hatOmega,
+                                threshold = 0.2, weighted = FALSE)))
+
 indefinite.adjacency <- with_warnings(
   prec_to_adj(matrix(c(1, 2, 2, 1), 2))
 )

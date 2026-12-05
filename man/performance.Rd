@@ -143,7 +143,7 @@ performance(hatOmega = prec$hatOmega, Omega = sim$Omega)
 
 ## adjacency matrix: diagonal = 0; raw partial correlations;
 ##                   no thresholding; weighted network
-adj <- prec_to_adj(prec$hatOmega,
+adj <- prec_to_adj(prec,
                    diag.zero = TRUE, absolute = FALSE,
                    threshold = NULL, weighted = TRUE)
 

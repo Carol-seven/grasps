@@ -4,7 +4,8 @@
 #' Convert a precision matrix to a partial-correlation-based adjacency matrix.
 #'
 #' @param prec.mat A numeric symmetric \eqn{p \times p} matrix, with \eqn{p} > 1,
-#' specifying the precision matrix.
+#' specifying the precision matrix, or a fitted \code{grasps} object.
+#' For a fitted object, the conversion uses its \code{hatOmega} matrix.
 #'
 #' @param diag.zero A logical value (default = TRUE) specifying whether to
 #' set the diagonal entries of the adjacency matrix to 0.
@@ -44,6 +45,9 @@
 
 prec_to_adj <- function(prec.mat, diag.zero = TRUE, absolute = FALSE,
                         threshold = NULL, weighted = TRUE) {
+  if (inherits(prec.mat, "grasps")) {
+    prec.mat <- prec.mat[["hatOmega"]]
+  }
 
   ## validate `prec.mat`
   validate_symmat(prec.mat, "prec.mat", min.dim = 2)
