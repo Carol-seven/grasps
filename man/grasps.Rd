@@ -355,7 +355,7 @@ prec <- grasps(X = X, membership = sim$membership, penalty = "adapt", crit = "BI
 plot(prec)
 
 ## performance
-performance(hatOmega = prec$hatOmega, Omega = sim$Omega)
+assess_prec_est(est = prec, truth = sim$Omega)
 
 ## adjacency matrix: diagonal = 0; raw partial correlations;
 ##                   no thresholding; weighted network

@@ -1,15 +1,16 @@
-#' Performance Measures for Precision Matrix Estimation
+#' Assess a Precision Matrix Estimate Against a Reference
 #'
 #' @description
 #' Compute a collection of loss-based and structure-based measures to evaluate
 #' the performance of an estimated precision matrix.
 #'
-#' @param hatOmega A numeric symmetric \eqn{p \times p} matrix, with \eqn{p} > 1,
-#' specifying the estimated precision matrix.
+#' @param est A numeric symmetric \eqn{p \times p} matrix, with \eqn{p} > 1,
+#' specifying the estimated precision matrix, or a fitted \code{grasps}
+#' object whose \code{hatOmega} matrix is used.
 #'
-#' @param Omega A numeric symmetric \eqn{p \times p} matrix, with \eqn{p} > 1,
+#' @param truth A numeric symmetric \eqn{p \times p} matrix, with \eqn{p} > 1,
 #' specifying the reference (typically true) precision matrix.
-#' It must have the same dimensions as \code{hatOmega}.
+#' It must have the same dimensions as the estimated precision matrix.
 #'
 #' @return
 #' A data frame of S3 class \code{"performance"}, with one row per performance
@@ -110,6 +111,18 @@
 #'
 #' @export
 
+assess_prec_est <- function(est, truth) {
+  if (inherits(est, "grasps")) {
+    est <- est[["hatOmega"]]
+  }
+  performance(hatOmega = est, Omega = truth)
+}
+
+
+#' @rdname assess_prec_est
+#' @param hatOmega The estimated precision matrix for \code{performance()}.
+#' @param Omega The reference precision matrix for \code{performance()}.
+#' @export
 performance <- function(hatOmega, Omega) {
 
   ## validate `hatOmega`, `Omega`

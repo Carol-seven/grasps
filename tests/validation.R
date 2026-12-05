@@ -424,6 +424,13 @@ expect_error(performance(matrix(NA_real_, 2, 2), diag(2)), "`hatOmega`")
 
 ## retain defined metrics and mark undefined metrics ---------------------------
 
+reference <- matrix(c(1.1, -0.2, -0.2, 1.1), 2)
+estimate <- fit(X = matrix(c(1, 0.4, 0.4, 1), 2))
+legacy <- performance(hatOmega = estimate$hatOmega, Omega = reference)
+stopifnot(identical(assess_prec_est(est = estimate, truth = reference), legacy),
+          identical(assess_prec_est(est = estimate$hatOmega, truth = reference),
+                    legacy))
+
 perfect <- performance(diag(3), diag(3))
 perfect.values <- setNames(perfect$value, perfect$measure)
 stopifnot(inherits(perfect, "performance"),
