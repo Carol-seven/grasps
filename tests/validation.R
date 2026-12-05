@@ -212,6 +212,25 @@ stopifnot(scad.limited$result$lla.iterations == 1L,
           isTRUE(all.equal(scad.limited$result$hatOmega,
                            scad.one.step$hatOmega, tolerance = 1e-8)))
 
+## print fitted models and their applicable convergence checks ----------------
+
+lasso.print <- fit()
+printed <- capture.output(visibility <- withVisible(print(lasso.print)))
+stopifnot(identical(printed, c("grasps fit (lasso)",
+                              "Observations: 20 | Variables: 2 | Groups: 2",
+                              "Selected alpha: 0.5 | Selected lambda: 0.1",
+                              "ADMM converged: TRUE")),
+          identical(visibility$value, lasso.print),
+          !visibility$visible,
+          length(capture.output(print(scad.one.step))) == 4L,
+          "Iterative LLA converged: TRUE" %in% capture.output(print(scad.iterative)),
+          "Iterative LLA converged: FALSE" %in% capture.output(print(scad.limited$result)))
+
+legacy.print <- lasso.print
+legacy.print[c("penalty", "n", "lla.converged")] <- NULL
+stopifnot(identical(capture.output(print(legacy.print))[1:2],
+                    c("grasps fit", "Variables: 2 | Groups: 2")))
+
 ## retain iterative LLA convergence status for every IC candidate --------------
 
 scad.grid <- with_warnings(fit(penalty = "scad",

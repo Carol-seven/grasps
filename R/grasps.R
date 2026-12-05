@@ -266,6 +266,8 @@
 #' \item{lambda.grid}{The actual lambda grid used in the program.}
 #' \item{alpha.grid}{The actual alpha grid used in the program.}
 #' \item{membership}{The group membership.}
+#' \item{penalty}{The penalty used for the fit.}
+#' \item{n}{The number of observations used for the fit.}
 #' }
 #'
 #' @details
@@ -290,6 +292,10 @@
 #' subproblems and, when \code{initial = "lasso"}, the initial lasso fit.
 #' It does not indicate stationarity of the original non-convex objective.
 #' The \code{lla.converged} component concerns the outer iterative LLA procedure.
+#'
+#' Printing a fitted object displays the dimensions, penalty, selected tuning
+#' parameters, and ADMM convergence status. Iterative LLA fits also display
+#' the outer convergence status.
 #'
 #' @references
 #' \insertAllCited{}
@@ -697,6 +703,8 @@ grasps <- function(X, n = nrow(X), membership, penalty,
   ## Finalize the result -------------------------------------------------------
 
   result$membership <- membership
+  result$penalty <- penalty
+  result$n <- n
   class(result) <- c("grasps", "blkmat")
 
   return(result)
