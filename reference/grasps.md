@@ -426,6 +426,14 @@ An object with S3 class `"grasps"` containing the following components:
 
   The group membership.
 
+- penalty:
+
+  The penalty used for the fit.
+
+- n:
+
+  The number of observations used for the fit.
+
 ## Details
 
 For non-convex penalties, the default `lla = FALSE` computes a one-step
@@ -448,6 +456,10 @@ The `converged` component concerns convergence of the fixed-weight ADMM
 subproblems and, when `initial = "lasso"`, the initial lasso fit. It
 does not indicate stationarity of the original non-convex objective. The
 `lla.converged` component concerns the outer iterative LLA procedure.
+
+Printing a fitted object displays the dimensions, penalty, selected
+tuning parameters, and ADMM convergence status. Iterative LLA fits also
+display the outer convergence status.
 
 ## References
 

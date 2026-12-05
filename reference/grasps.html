@@ -451,6 +451,12 @@ satisfy the iterative LLA convergence criterion.</p></dd>
 <dt>membership</dt>
 <dd><p>The group membership.</p></dd>
 
+<dt>penalty</dt>
+<dd><p>The penalty used for the fit.</p></dd>
+
+<dt>n</dt>
+<dd><p>The number of observations used for the fit.</p></dd>
+
 
 </dl></div>
     <div class="section level2">
@@ -474,6 +480,9 @@ The <code>converged</code> component concerns convergence of the fixed-weight AD
 subproblems and, when <code>initial = "lasso"</code>, the initial lasso fit.
 It does not indicate stationarity of the original non-convex objective.
 The <code>lla.converged</code> component concerns the outer iterative LLA procedure.</p>
+<p>Printing a fitted object displays the dimensions, penalty, selected tuning
+parameters, and ADMM convergence status. Iterative LLA fits also display
+the outer convergence status.</p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
