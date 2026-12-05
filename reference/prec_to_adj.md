@@ -20,7 +20,8 @@ prec_to_adj(
 - prec.mat:
 
   A numeric symmetric \\p \times p\\ matrix, with \\p\\ \> 1, specifying
-  the precision matrix.
+  the precision matrix, or a fitted `grasps` object. For a fitted
+  object, the conversion uses its `hatOmega` matrix.
 
 - diag.zero:
 
@@ -93,7 +94,7 @@ plot(prec)
 
 
 ## performance
-performance(hatOmega = prec$hatOmega, Omega = sim$Omega)
+assess_prec_est(est = prec, truth = sim$Omega)
 #>      measure    value
 #> 1   sparsity   0.8253
 #> 2  Frobenius  25.7397
@@ -111,9 +112,8 @@ performance(hatOmega = prec$hatOmega, Omega = sim$Omega)
 
 ## adjacency matrix: diagonal = 0; raw partial correlations;
 ##                   no thresholding; weighted network
-adj <- prec_to_adj(prec$hatOmega,
-                   diag.zero = TRUE, absolute = FALSE,
-                   threshold = NULL, weighted = TRUE)
+adj <- prec_to_adj(prec, diag.zero = TRUE, absolute = FALSE,
+                threshold = NULL, weighted = TRUE)
 
 ## adjacency matrix visualization
 plot(adj)

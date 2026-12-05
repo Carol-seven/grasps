@@ -14,8 +14,9 @@
 
 ## Performance evaluation
 
-- [`performance()`](https://shiying-xiao.com/grasps/reference/performance.md)
-  : Performance Measures for Precision Matrix Estimation
+- [`assess_prec_est()`](https://shiying-xiao.com/grasps/reference/assess_prec_est.md)
+  [`performance()`](https://shiying-xiao.com/grasps/reference/assess_prec_est.md)
+  : Assess a Precision Matrix Estimate Against a Reference
 
 ## Network utilities
 

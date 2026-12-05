@@ -42,7 +42,7 @@ CRAN release: 2026-11-13
   corrected its reported sparsity, and added explicit handling of
   non-positive-definite results.
 - Strengthened validation in
-  [`performance()`](https://shiying-xiao.com/grasps/reference/performance.md),
+  [`performance()`](https://shiying-xiao.com/grasps/reference/assess_prec_est.md),
   retained computable metrics for non-positive-definite inputs, and
   returned `NA` for undefined metrics.
 - Strengthened validation in

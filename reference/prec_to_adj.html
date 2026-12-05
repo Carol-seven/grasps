@@ -70,7 +70,8 @@
 
 <dl><dt id="arg-prec-mat">prec.mat<a class="anchor" aria-label="anchor" href="#arg-prec-mat"></a></dt>
 <dd><p>A numeric symmetric \(p \times p\) matrix, with \(p\) &gt; 1,
-specifying the precision matrix.</p></dd>
+specifying the precision matrix, or a fitted <code>grasps</code> object.
+For a fitted object, the conversion uses its <code>hatOmega</code> matrix.</p></dd>
 
 
 <dt id="arg-diag-zero">diag.zero<a class="anchor" aria-label="anchor" href="#arg-diag-zero"></a></dt>
@@ -144,7 +145,7 @@ In that case, the result may not represent valid partial correlations.</p>
 <span class="r-plt img"><img src="prec_to_adj-2.png" alt="" width="2188" height="1352"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## performance</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="performance.html">performance</a></span><span class="op">(</span>hatOmega <span class="op">=</span> <span class="va">prec</span><span class="op">$</span><span class="va">hatOmega</span>, Omega <span class="op">=</span> <span class="va">sim</span><span class="op">$</span><span class="va">Omega</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="assess_prec_est.html">assess_prec_est</a></span><span class="op">(</span>est <span class="op">=</span> <span class="va">prec</span>, truth <span class="op">=</span> <span class="va">sim</span><span class="op">$</span><span class="va">Omega</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>      measure    value</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1   sparsity   0.8253</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 2  Frobenius  25.7397</span>
@@ -162,9 +163,8 @@ In that case, the result may not represent valid partial correlations.</p>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## adjacency matrix: diagonal = 0; raw partial correlations;</span></span></span>
 <span class="r-in"><span><span class="co">##                   no thresholding; weighted network</span></span></span>
-<span class="r-in"><span><span class="va">adj</span> <span class="op">&lt;-</span> <span class="fu">prec_to_adj</span><span class="op">(</span><span class="va">prec</span><span class="op">$</span><span class="va">hatOmega</span>,</span></span>
-<span class="r-in"><span>                   diag.zero <span class="op">=</span> <span class="cn">TRUE</span>, absolute <span class="op">=</span> <span class="cn">FALSE</span>,</span></span>
-<span class="r-in"><span>                   threshold <span class="op">=</span> <span class="cn">NULL</span>, weighted <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">adj</span> <span class="op">&lt;-</span> <span class="fu">prec_to_adj</span><span class="op">(</span><span class="va">prec</span>, diag.zero <span class="op">=</span> <span class="cn">TRUE</span>, absolute <span class="op">=</span> <span class="cn">FALSE</span>,</span></span>
+<span class="r-in"><span>                threshold <span class="op">=</span> <span class="cn">NULL</span>, weighted <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## adjacency matrix visualization</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">adj</span><span class="op">)</span></span></span>

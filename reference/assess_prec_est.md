@@ -1,4 +1,4 @@
-# Performance Measures for Precision Matrix Estimation
+# Assess a Precision Matrix Estimate Against a Reference
 
 Compute a collection of loss-based and structure-based measures to
 evaluate the performance of an estimated precision matrix.
@@ -6,21 +6,32 @@ evaluate the performance of an estimated precision matrix.
 ## Usage
 
 ``` r
+assess_prec_est(est, truth)
+
 performance(hatOmega, Omega)
 ```
 
 ## Arguments
 
-- hatOmega:
+- est:
 
   A numeric symmetric \\p \times p\\ matrix, with \\p\\ \> 1, specifying
-  the estimated precision matrix.
+  the estimated precision matrix, or a fitted `grasps` object whose
+  `hatOmega` matrix is used.
 
-- Omega:
+- truth:
 
   A numeric symmetric \\p \times p\\ matrix, with \\p\\ \> 1, specifying
   the reference (typically true) precision matrix. It must have the same
-  dimensions as `hatOmega`.
+  dimensions as the estimated precision matrix.
+
+- hatOmega:
+
+  The estimated precision matrix for `performance()`.
+
+- Omega:
+
+  The reference precision matrix for `performance()`.
 
 ## Value
 
@@ -152,7 +163,7 @@ plot(prec)
 
 
 ## performance
-performance(hatOmega = prec$hatOmega, Omega = sim$Omega)
+assess_prec_est(est = prec, truth = sim$Omega)
 #>      measure    value
 #> 1   sparsity   0.8253
 #> 2  Frobenius  25.7397
@@ -170,9 +181,8 @@ performance(hatOmega = prec$hatOmega, Omega = sim$Omega)
 
 ## adjacency matrix: diagonal = 0; raw partial correlations;
 ##                   no thresholding; weighted network
-adj <- prec_to_adj(prec$hatOmega,
-                   diag.zero = TRUE, absolute = FALSE,
-                   threshold = NULL, weighted = TRUE)
+adj <- prec_to_adj(prec, diag.zero = TRUE, absolute = FALSE,
+                threshold = NULL, weighted = TRUE)
 
 ## adjacency matrix visualization
 plot(adj)

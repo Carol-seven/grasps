@@ -63,7 +63,7 @@
 <li>Added positive-definiteness and finite-score checks during model selection. Invalid candidates receive infinite scores, and selection stops when no candidate has a finite score.</li>
 <li>Strengthened validation in <code><a href="../reference/gen_prec_sbm.html">gen_prec_sbm()</a></code> and corrected its reported sparsity to use undirected off-diagonal edges.</li>
 <li>Strengthened validation in <code><a href="../reference/sparsify_block_banded.html">sparsify_block_banded()</a></code>, corrected its reported sparsity, and added explicit handling of non-positive-definite results.</li>
-<li>Strengthened validation in <code><a href="../reference/performance.html">performance()</a></code>, retained computable metrics for non-positive-definite inputs, and returned <code>NA</code> for undefined metrics.</li>
+<li>Strengthened validation in <code><a href="../reference/assess_prec_est.html">performance()</a></code>, retained computable metrics for non-positive-definite inputs, and returned <code>NA</code> for undefined metrics.</li>
 <li>Strengthened validation in <code><a href="../reference/prec_to_adj.html">prec_to_adj()</a></code> and clarified the handling of diagonal entries, thresholding, and non-positive-definite inputs.</li>
 <li>Added vectorized input validation and penalty-specific <code>gamma</code> checks to <code><a href="../reference/compute_penalty.html">compute_penalty()</a></code> and <code><a href="../reference/compute_derivative.html">compute_derivative()</a></code>.</li>
 <li>Expanded standalone regression tests for input validation, convergence reporting, invalid candidate handling, simulation utilities, performance measures, adjacency conversion, and penalty calculations.</li>
