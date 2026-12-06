@@ -1,5 +1,15 @@
 # Changelog
 
+## grasps 0.1.4
+
+- Moved `membership` and `penalty` ahead of `n` in the
+  [`grasps()`](https://shiying-xiao.com/grasps/reference/grasps.md)
+  signature. The sample size is inferred for observation matrices and
+  still needs to be specified for covariance input. Use `n = ...` in
+  calls that mix named and positional arguments. The previous fully
+  positional order `grasps(X, n, membership, penalty)` is still
+  accepted.
+
 ## grasps 0.1.3
 
 CRAN release: 2026-11-13

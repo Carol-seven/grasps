@@ -6,7 +6,8 @@ or penalty derivatives produced by
 [`compute_derivative`](https://shiying-xiao.com/grasps/reference/compute_derivative.md).
 The plot automatically summarizes multiple configurations of penalty
 type, \\\lambda\\, and \\\gamma\\. Optional zooming is supported through
-[`facet_zoom`](https://ggforce.data-imaginist.com/reference/facet_zoom.html).
+[`ggforce::facet_zoom()`](https://ggforce.data-imaginist.com/reference/facet_zoom.html)
+when the ggforce package is installed.
 
 ## Usage
 
@@ -27,7 +28,7 @@ plot(x, ...)
 - ...:
 
   Optional arguments passed to
-  [`facet_zoom`](https://ggforce.data-imaginist.com/reference/facet_zoom.html)
+  [`ggforce::facet_zoom()`](https://ggforce.data-imaginist.com/reference/facet_zoom.html)
   to zoom in on a subset of the data, while keeping the view of the full
   dataset as a separate panel.
 
@@ -49,8 +50,12 @@ pen_df <- compute_penalty(
   lambda = 1
 )
 
-plot(pen_df, xlim = c(-1, 1), ylim = c(0, 1), zoom.size = 1) +
-  guides(color = guide_legend(nrow = 3, byrow = TRUE))
+penalty_plot <- if (requireNamespace("ggforce", quietly = TRUE)) {
+  plot(pen_df, xlim = c(-1, 1), ylim = c(0, 1), zoom.size = 1)
+} else {
+  plot(pen_df)
+}
+penalty_plot + guides(color = guide_legend(nrow = 3, byrow = TRUE))
 
 
 deriv_df <- compute_derivative(

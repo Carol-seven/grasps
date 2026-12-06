@@ -8,9 +8,9 @@ element-wise and group-wise penalties to estimate a precision matrix.
 ``` r
 grasps(
   X,
-  n = nrow(X),
   membership,
   penalty,
+  n = nrow(X),
   diag.ind = TRUE,
   diag.grp = TRUE,
   diag.include = FALSE,
@@ -53,18 +53,6 @@ grasps(
   positive sample variances. Symmetric matrices are interpreted as
   covariance input.
 
-- n:
-
-  An integer (default = `nrow(X)`) specifying the sample size.
-
-  1.  For an \\n \times p\\ data matrix, it defaults to `nrow(X)` and,
-      if supplied, must equal `nrow(X)`.
-
-  2.  For a \\p \times p\\ sample covariance matrix, it must be supplied
-      explicitly.
-
-  In either case, `n` must be at least 2.
-
 - membership:
 
   A numeric vector specifying the group membership. Its length must
@@ -102,6 +90,18 @@ grasps(
 
   11. "sica": Smooth integration of counting and absolute deviation (Lv
       and Fan 2009) .
+
+- n:
+
+  An integer (default = `nrow(X)`) specifying the sample size.
+
+  1.  For an \\n \times p\\ data matrix, it defaults to `nrow(X)` and,
+      if supplied, must equal `nrow(X)`.
+
+  2.  For a \\p \times p\\ sample covariance matrix, it must be supplied
+      explicitly.
+
+  In either case, `n` must be at least 2.
 
 - diag.ind:
 
@@ -597,8 +597,7 @@ plot(sim)
 
 
 ## n-by-p data matrix
-library(MASS)
-X <- mvrnorm(n = 20, mu = rep(0, 30), Sigma = sim$Sigma)
+X <- matrix(rnorm(20 * ncol(sim$Sigma)), nrow = 20) 
 
 ## precision matrix: adaptive lasso; BIC
 prec <- grasps(X = X, membership = sim$membership, penalty = "adapt", crit = "BIC")
@@ -609,20 +608,20 @@ plot(prec)
 
 ## performance
 assess_prec_est(est = prec, truth = sim$Omega)
-#>      measure    value
-#> 1   sparsity   0.8253
-#> 2  Frobenius  25.7397
-#> 3         KL   9.3274
-#> 4  quadratic 144.4687
-#> 5   spectral  11.1326
-#> 6         TP  25.0000
-#> 7         TN 336.0000
-#> 8         FP  51.0000
-#> 9         FN  23.0000
-#> 10       TPR   0.5208
-#> 11       FPR   0.1318
-#> 12        F1   0.4032
-#> 13       MCC   0.3210
+#>      measure       value
+#> 1   sparsity      0.1402
+#> 2  Frobenius    531.9650
+#> 3         KL    575.4516
+#> 4  quadratic 266022.6206
+#> 5   spectral    213.7810
+#> 6         TP     42.0000
+#> 7         TN     55.0000
+#> 8         FP    332.0000
+#> 9         FN      6.0000
+#> 10       TPR      0.8750
+#> 11       FPR      0.8579
+#> 12        F1      0.1991
+#> 13       MCC      0.0154
 
 ## adjacency matrix: diagonal = 0; raw partial correlations;
 ##                   no thresholding; weighted network

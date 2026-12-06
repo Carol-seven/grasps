@@ -60,9 +60,9 @@ element-wise and group-wise penalties to estimate a precision matrix.</p>
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">grasps</span><span class="op">(</span></span>
 <span>  <span class="va">X</span>,</span>
-<span>  n <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">X</span><span class="op">)</span>,</span>
 <span>  <span class="va">membership</span>,</span>
 <span>  <span class="va">penalty</span>,</span>
+<span>  n <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">X</span><span class="op">)</span>,</span>
 <span>  diag.ind <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  diag.grp <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  diag.include <span class="op">=</span> <span class="cn">FALSE</span>,</span>
@@ -103,14 +103,6 @@ dimension \(p\).</p></li>
 Covariance input must be positive semidefinite with positive diagonal entries;
 data columns must have positive sample variances.
 Symmetric matrices are interpreted as covariance input.</p></dd>
-
-
-<dt id="arg-n">n<a class="anchor" aria-label="anchor" href="#arg-n"></a></dt>
-<dd><p>An integer (default = <code>nrow(X)</code>) specifying the sample size.</p><ol><li><p>For an \(n \times p\) data matrix, it defaults to <code>nrow(X)</code> and,
-if supplied, must equal <code>nrow(X)</code>.</p></li>
-<li><p>For a \(p \times p\) sample covariance matrix, it must be supplied
-explicitly.</p></li>
-</ol><p>In either case, <code>n</code> must be at least 2.</p></dd>
 
 
 <dt id="arg-membership">membership<a class="anchor" aria-label="anchor" href="#arg-membership"></a></dt>
@@ -157,6 +149,14 @@ Available options include:</p><ol><li><p>"lasso": Least absolute shrinkage and s
 (Lv and Fan 2009)
 .</p></li>
 </ol></dd>
+
+
+<dt id="arg-n">n<a class="anchor" aria-label="anchor" href="#arg-n"></a></dt>
+<dd><p>An integer (default = <code>nrow(X)</code>) specifying the sample size.</p><ol><li><p>For an \(n \times p\) data matrix, it defaults to <code>nrow(X)</code> and,
+if supplied, must equal <code>nrow(X)</code>.</p></li>
+<li><p>For a \(p \times p\) sample covariance matrix, it must be supplied
+explicitly.</p></li>
+</ol><p>In either case, <code>n</code> must be at least 2.</p></dd>
 
 
 <dt id="arg-diag-ind">diag.ind<a class="anchor" aria-label="anchor" href="#arg-diag-ind"></a></dt>
@@ -592,8 +592,7 @@ In Lafferty J, Williams C, Shawe-Taylor J, Zemel R, Culotta A (eds.), <em>Advanc
 <span class="r-plt img"><img src="grasps-1.png" alt="" width="2188" height="1352"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## n-by-p data matrix</span></span></span>
-<span class="r-in"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="http://www.stats.ox.ac.uk/pub/MASS4/" class="external-link">MASS</a></span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">X</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/MASS/man/mvrnorm.html" class="external-link">mvrnorm</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">20</span>, mu <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">30</span><span class="op">)</span>, Sigma <span class="op">=</span> <span class="va">sim</span><span class="op">$</span><span class="va">Sigma</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">X</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">20</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">ncol</a></span><span class="op">(</span><span class="va">sim</span><span class="op">$</span><span class="va">Sigma</span><span class="op">)</span><span class="op">)</span>, nrow <span class="op">=</span> <span class="fl">20</span><span class="op">)</span> </span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## precision matrix: adaptive lasso; BIC</span></span></span>
 <span class="r-in"><span><span class="va">prec</span> <span class="op">&lt;-</span> <span class="fu">grasps</span><span class="op">(</span>X <span class="op">=</span> <span class="va">X</span>, membership <span class="op">=</span> <span class="va">sim</span><span class="op">$</span><span class="va">membership</span>, penalty <span class="op">=</span> <span class="st">"adapt"</span>, crit <span class="op">=</span> <span class="st">"BIC"</span><span class="op">)</span></span></span>
@@ -604,20 +603,20 @@ In Lafferty J, Williams C, Shawe-Taylor J, Zemel R, Culotta A (eds.), <em>Advanc
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## performance</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="assess_prec_est.html">assess_prec_est</a></span><span class="op">(</span>est <span class="op">=</span> <span class="va">prec</span>, truth <span class="op">=</span> <span class="va">sim</span><span class="op">$</span><span class="va">Omega</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      measure    value</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1   sparsity   0.8253</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2  Frobenius  25.7397</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3         KL   9.3274</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4  quadratic 144.4687</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5   spectral  11.1326</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6         TP  25.0000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7         TN 336.0000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8         FP  51.0000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9         FN  23.0000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10       TPR   0.5208</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11       FPR   0.1318</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12        F1   0.4032</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 13       MCC   0.3210</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      measure       value</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1   sparsity      0.1402</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  Frobenius    531.9650</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3         KL    575.4516</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  quadratic 266022.6206</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5   spectral    213.7810</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6         TP     42.0000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7         TN     55.0000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8         FP    332.0000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9         FN      6.0000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10       TPR      0.8750</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11       FPR      0.8579</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12        F1      0.1991</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13       MCC      0.0154</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## adjacency matrix: diagonal = 0; raw partial correlations;</span></span></span>
 <span class="r-in"><span><span class="co">##                   no thresholding; weighted network</span></span></span>
