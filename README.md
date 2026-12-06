@@ -93,8 +93,7 @@ plot(sim)
 ``` r
 
 ## n-by-p data matrix
-library(MASS)
-X <- mvrnorm(n = 20, mu = rep(0, 30), Sigma = sim$Sigma)
+X <- matrix(rnorm(20 * ncol(sim$Sigma)), nrow = 20) %*% chol(sim$Sigma)
 
 ## precision matrix: adaptive lasso; BIC
 prec <- grasps(X = X, membership = sim$membership, penalty = "adapt", crit = "BIC")
@@ -110,19 +109,19 @@ plot(prec)
 ## performance
 performance(hatOmega = prec$hatOmega, Omega = sim$Omega)
 #>      measure    value
-#> 1   sparsity   0.8414
-#> 2  Frobenius  24.9290
-#> 3         KL   8.5430
-#> 4  quadratic 115.7146
-#> 5   spectral  12.8539
-#> 6         TP  21.0000
-#> 7         TN 339.0000
-#> 8         FP  48.0000
-#> 9         FN  27.0000
-#> 10       TPR   0.4375
-#> 11       FPR   0.1240
-#> 12        F1   0.3590
-#> 13       MCC   0.2688
+#> 1   sparsity   0.7908
+#> 2  Frobenius  25.4241
+#> 3         KL   7.9535
+#> 4  quadratic 128.2519
+#> 5   spectral  10.9768
+#> 6         TP  27.0000
+#> 7         TN 323.0000
+#> 8         FP  64.0000
+#> 9         FN  21.0000
+#> 10       TPR   0.5625
+#> 11       FPR   0.1654
+#> 12        F1   0.3885
+#> 13       MCC   0.3059
 
 ## adjacency matrix: diagonal = 0; raw partial correlations;
 ##                   no thresholding; weighted network
