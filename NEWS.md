@@ -2,9 +2,32 @@
 
 + Moved `membership` and `penalty` ahead of `n` in the `grasps()` signature.
   The sample size is inferred for observation matrices and still needs to be
-  specified for covariance input. Use `n = ...` in calls that mix named and
-  positional arguments. The previous fully positional order
-  `grasps(X, n, membership, penalty)` is still accepted.
+  specified for covariance input.
+  Use `n = ...` in calls that mix named and positional arguments.
+  The previous fully positional order `grasps(X, n, membership, penalty)`
+  is still accepted.
++ Added the capped-L1 (`"capped"`), seamless-L0 (`"selo"`), and SICA (`"sica"`)
+  penalties for element-wise and group-wise regularization.
+  Their default `gamma` values are 0.1, 0.01, and 1, respectively.
++ Normalized the log-sum penalty (`"lsp"`) so its value at unit magnitude equals
+  `lambda`.
+  At fixed `lambda` and `gamma`, this also changes the LLA weights and can
+  change the fitted estimates.
++ Warm-started ADMM from the previous weighted subproblem beginning with
+  the second step of iterative LLA.
++ Added `assess_prec_est(est, truth)` to evaluate fitted `grasps` objects or
+  precision matrices against a reference matrix.
+  The existing `performance()` interface remains available.
++ Updated `prec_to_adj()` to accept fitted `grasps` objects directly.
++ Fitted `grasps` objects now include `penalty` and `n` fields.
+  A new compact print method reports the penalty, dimensions, selected tuning
+  parameters, and ADMM convergence status. Iterative LLA fits also report
+  outer convergence status.
++ Made `ggforce` optional for penalty plots.
+  It is required for zoomed plots.
+  Updated the axis labels to match the notation in the vignette.
++ Replaced the README's `MASS::mvrnorm()` example with base R simulation and
+  removed `MASS` from the suggested packages.
 
 # grasps 0.1.3
 
