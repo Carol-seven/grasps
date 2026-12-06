@@ -6,13 +6,13 @@
 #' \code{\link[grasps]{compute_derivative}}.
 #' The plot automatically summarizes multiple configurations of penalty type,
 #' \eqn{\lambda}, and \eqn{\gamma}. Optional zooming is supported through
-#' \code{\link[ggforce]{facet_zoom}}.
+#' \code{ggforce::facet_zoom()} when the \pkg{ggforce} package is installed.
 #'
 #' @param x An object inheriting from S3 class \code{"penderiv"}, typically
 #' returned by \code{\link[grasps]{compute_penalty}}, or
 #' \code{\link[grasps]{compute_derivative}}.
 #'
-#' @param ... Optional arguments passed to \code{\link[ggforce]{facet_zoom}}
+#' @param ... Optional arguments passed to \code{ggforce::facet_zoom()}
 #' to zoom in on a subset of the data, while keeping the view of the full
 #' dataset as a separate panel.
 #'
@@ -23,7 +23,6 @@
 #' inst/example/ex-plot.penderiv.R
 #'
 #' @import ggplot2
-#' @import ggforce
 #'
 #' @export
 
@@ -41,8 +40,12 @@ plot.penderiv <- function(x, ...) {
   key <- paste(cols_keep, collapse = "_")
 
   ## build facet_zoom() layer if zooming arguments are provided
-  fz <- if (length(list(...)) > 0L) {
-    do.call(facet_zoom, list(...))
+  zoom_args <- list(...)
+  fz <- if (length(zoom_args) > 0L) {
+    if (!requireNamespace("ggforce", quietly = TRUE)) {
+      stop("Install the `ggforce` package to zoom in on penalty plots.", call. = FALSE)
+    }
+    do.call(ggforce::facet_zoom, zoom_args)
   } else {
     NULL
   }

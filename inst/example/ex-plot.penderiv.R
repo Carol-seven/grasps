@@ -9,8 +9,12 @@ pen_df <- compute_penalty(
   lambda = 1
 )
 
-plot(pen_df, xlim = c(-1, 1), ylim = c(0, 1), zoom.size = 1) +
-  guides(color = guide_legend(nrow = 3, byrow = TRUE))
+penalty_plot <- if (requireNamespace("ggforce", quietly = TRUE)) {
+  plot(pen_df, xlim = c(-1, 1), ylim = c(0, 1), zoom.size = 1)
+} else {
+  plot(pen_df)
+}
+penalty_plot + guides(color = guide_legend(nrow = 3, byrow = TRUE))
 
 deriv_df <- compute_derivative(
   omega = seq(0, 4, by = 0.01),

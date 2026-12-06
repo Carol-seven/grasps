@@ -11,7 +11,7 @@
 returned by \code{\link[grasps]{compute_penalty}}, or
 \code{\link[grasps]{compute_derivative}}.}
 
-\item{...}{Optional arguments passed to \code{\link[ggforce]{facet_zoom}}
+\item{...}{Optional arguments passed to \code{ggforce::facet_zoom()}
 to zoom in on a subset of the data, while keeping the view of the full
 dataset as a separate panel.}
 }
@@ -24,7 +24,7 @@ Generate a visualization of penalty functions produced by
 \code{\link[grasps]{compute_derivative}}.
 The plot automatically summarizes multiple configurations of penalty type,
 \eqn{\lambda}, and \eqn{\gamma}. Optional zooming is supported through
-\code{\link[ggforce]{facet_zoom}}.
+\code{ggforce::facet_zoom()} when the \pkg{ggforce} package is installed.
 }
 \examples{
 library(grasps)
@@ -38,8 +38,12 @@ pen_df <- compute_penalty(
   lambda = 1
 )
 
-plot(pen_df, xlim = c(-1, 1), ylim = c(0, 1), zoom.size = 1) +
-  guides(color = guide_legend(nrow = 3, byrow = TRUE))
+penalty_plot <- if (requireNamespace("ggforce", quietly = TRUE)) {
+  plot(pen_df, xlim = c(-1, 1), ylim = c(0, 1), zoom.size = 1)
+} else {
+  plot(pen_df)
+}
+penalty_plot + guides(color = guide_legend(nrow = 3, byrow = TRUE))
 
 deriv_df <- compute_derivative(
   omega = seq(0, 4, by = 0.01),

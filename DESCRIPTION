@@ -31,7 +31,6 @@ BugReports: https://github.com/Carol-seven/grasps/issues
 Encoding: UTF-8
 Imports: 
     igraph,
-    ggforce,
     ggplot2,
     grDevices,
     Rcpp,
@@ -42,8 +41,8 @@ LinkingTo:
     RcppArmadillo
 RdMacros: Rdpack
 Suggests: 
+    ggforce,
     knitr,
-    MASS,
     quarto,
     rmarkdown
 VignetteBuilder:

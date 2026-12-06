@@ -137,8 +137,7 @@ sim <- gen_prec_sbm(p = 30, K = 3,
 plot(sim)
 
 ## n-by-p data matrix
-library(MASS)
-X <- mvrnorm(n = 20, mu = rep(0, 30), Sigma = sim$Sigma)
+X <- matrix(rnorm(20 * ncol(sim$Sigma)), nrow = 20) %*% chol(sim$Sigma)
 
 ## precision matrix: adaptive lasso; BIC
 prec <- grasps(X = X, membership = sim$membership, penalty = "adapt", crit = "BIC")
