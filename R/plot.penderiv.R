@@ -43,7 +43,8 @@ plot.penderiv <- function(x, ...) {
   zoom_args <- list(...)
   fz <- if (length(zoom_args) > 0L) {
     if (!requireNamespace("ggforce", quietly = TRUE)) {
-      stop("Install the `ggforce` package to zoom in on penalty plots.", call. = FALSE)
+      stop("Install the `ggforce` package to zoom in on penalty plots.",
+           call. = FALSE)
     }
     do.call(ggforce::facet_zoom, zoom_args)
   } else {

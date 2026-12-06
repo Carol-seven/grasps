@@ -5,8 +5,8 @@
 #' the performance of an estimated precision matrix.
 #'
 #' @param est A numeric symmetric \eqn{p \times p} matrix, with \eqn{p} > 1,
-#' specifying the estimated precision matrix, or a fitted \code{grasps}
-#' object whose \code{hatOmega} matrix is used.
+#' specifying the estimated precision matrix, or a fitted \code{grasps} object
+#' whose \code{hatOmega} matrix is used.
 #'
 #' @param truth A numeric symmetric \eqn{p \times p} matrix, with \eqn{p} > 1,
 #' specifying the reference (typically true) precision matrix.
@@ -123,6 +123,7 @@ assess_prec_est <- function(est, truth) {
 #' @param hatOmega The estimated precision matrix for \code{performance()}.
 #' @param Omega The reference precision matrix for \code{performance()}.
 #' @export
+
 performance <- function(hatOmega, Omega) {
 
   ## validate `hatOmega`, `Omega`

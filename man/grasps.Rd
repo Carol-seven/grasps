@@ -331,8 +331,8 @@ It does not indicate stationarity of the original non-convex objective.
 The \code{lla.converged} component concerns the outer iterative LLA procedure.
 
 Printing a fitted object displays the dimensions, penalty, selected tuning
-parameters, and ADMM convergence status. Iterative LLA fits also display
-the outer convergence status.
+parameters, and ADMM convergence status.
+Iterative LLA fits also display the outer convergence status.
 }
 \examples{
 library(grasps)
@@ -351,7 +351,7 @@ sim <- gen_prec_sbm(p = 30, K = 3,
 plot(sim)
 
 ## n-by-p data matrix
-X <- matrix(rnorm(20 * ncol(sim$Sigma)), nrow = 20) %*% chol(sim$Sigma)
+X <- matrix(rnorm(20 * ncol(sim$Sigma)), nrow = 20) \%*\% chol(sim$Sigma)
 
 ## precision matrix: adaptive lasso; BIC
 prec <- grasps(X = X, membership = sim$membership, penalty = "adapt", crit = "BIC")
@@ -365,7 +365,7 @@ assess_prec_est(est = prec, truth = sim$Omega)
 ## adjacency matrix: diagonal = 0; raw partial correlations;
 ##                   no thresholding; weighted network
 adj <- prec_to_adj(prec, diag.zero = TRUE, absolute = FALSE,
-                threshold = NULL, weighted = TRUE)
+                   threshold = NULL, weighted = TRUE)
 
 ## adjacency matrix visualization
 plot(adj)

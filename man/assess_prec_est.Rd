@@ -11,8 +11,8 @@ performance(hatOmega, Omega)
 }
 \arguments{
 \item{est}{A numeric symmetric \eqn{p \times p} matrix, with \eqn{p} > 1,
-specifying the estimated precision matrix, or a fitted \code{grasps}
-object whose \code{hatOmega} matrix is used.}
+specifying the estimated precision matrix, or a fitted \code{grasps} object
+whose \code{hatOmega} matrix is used.}
 
 \item{truth}{A numeric symmetric \eqn{p \times p} matrix, with \eqn{p} > 1,
 specifying the reference (typically true) precision matrix.
@@ -137,7 +137,7 @@ sim <- gen_prec_sbm(p = 30, K = 3,
 plot(sim)
 
 ## n-by-p data matrix
-X <- matrix(rnorm(20 * ncol(sim$Sigma)), nrow = 20) %*% chol(sim$Sigma)
+X <- matrix(rnorm(20 * ncol(sim$Sigma)), nrow = 20) \%*\% chol(sim$Sigma)
 
 ## precision matrix: adaptive lasso; BIC
 prec <- grasps(X = X, membership = sim$membership, penalty = "adapt", crit = "BIC")
@@ -151,7 +151,7 @@ assess_prec_est(est = prec, truth = sim$Omega)
 ## adjacency matrix: diagonal = 0; raw partial correlations;
 ##                   no thresholding; weighted network
 adj <- prec_to_adj(prec, diag.zero = TRUE, absolute = FALSE,
-                threshold = NULL, weighted = TRUE)
+                   threshold = NULL, weighted = TRUE)
 
 ## adjacency matrix visualization
 plot(adj)

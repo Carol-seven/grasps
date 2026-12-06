@@ -294,8 +294,8 @@
 #' The \code{lla.converged} component concerns the outer iterative LLA procedure.
 #'
 #' Printing a fitted object displays the dimensions, penalty, selected tuning
-#' parameters, and ADMM convergence status. Iterative LLA fits also display
-#' the outer convergence status.
+#' parameters, and ADMM convergence status.
+#' Iterative LLA fits also display the outer convergence status.
 #'
 #' @references
 #' \insertAllCited{}
@@ -319,8 +319,8 @@ grasps <- function(X, membership, penalty, n = nrow(X),
                    crit = "BIC", kfold = 5, ebic.tuning = 0.5) {
 
   ## Accept the previous positional order: X, n, membership, penalty.
-  if (!missing(n) && !missing(penalty) && is.numeric(penalty) && is.character(n) &&
-      !any(c("n", "penalty") %in% names(sys.call()))) {
+  if (!missing(n) && !missing(penalty) && is.numeric(penalty) &&
+      is.character(n) && !any(c("n", "penalty") %in% names(sys.call()))) {
     sample_size <- membership
     membership <- penalty
     penalty <- n

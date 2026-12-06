@@ -215,7 +215,7 @@ stopifnot(scad.limited$result$lla.iterations == 1L,
           isTRUE(all.equal(scad.limited$result$hatOmega,
                            scad.one.step$hatOmega, tolerance = 1e-8)))
 
-## print fitted models and their applicable convergence checks ----------------
+## print fitted models and their applicable convergence checks -----------------
 
 lasso.print <- fit()
 printed <- capture.output(visibility <- withVisible(print(lasso.print)))
@@ -226,8 +226,10 @@ stopifnot(identical(printed, c("grasps fit (lasso)",
           identical(visibility$value, lasso.print),
           !visibility$visible,
           length(capture.output(print(scad.one.step))) == 4L,
-          "Iterative LLA converged: TRUE" %in% capture.output(print(scad.iterative)),
-          "Iterative LLA converged: FALSE" %in% capture.output(print(scad.limited$result)))
+          "Iterative LLA converged: TRUE" %in%
+            capture.output(print(scad.iterative)),
+          "Iterative LLA converged: FALSE" %in%
+            capture.output(print(scad.limited$result)))
 
 legacy.print <- lasso.print
 legacy.print[c("penalty", "n", "lla.converged")] <- NULL
@@ -505,12 +507,13 @@ stopifnot(inherits(weighted, "adjmat"),
           binary[1, 2] == 1,
           all(diag(binary) == 0))
 
-## use the same conversion for fitted objects and explicit matrices -----------
+## use the same conversion for fitted objects and explicit matrices ------------
 
 fitted.precision <- fit(X = matrix(c(1, 0.4, 0.4, 1), 2))
 stopifnot(identical(prec_to_adj(fitted.precision),
                     prec_to_adj(fitted.precision$hatOmega)),
-          identical(prec_to_adj(fitted.precision, threshold = 0.2, weighted = FALSE),
+          identical(prec_to_adj(fitted.precision, threshold = 0.2,
+                                weighted = FALSE),
                     prec_to_adj(prec.mat = fitted.precision$hatOmega,
                                 threshold = 0.2, weighted = FALSE)))
 

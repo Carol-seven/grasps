@@ -45,6 +45,7 @@
 
 prec_to_adj <- function(prec.mat, diag.zero = TRUE, absolute = FALSE,
                         threshold = NULL, weighted = TRUE) {
+
   if (inherits(prec.mat, "grasps")) {
     prec.mat <- prec.mat[["hatOmega"]]
   }
