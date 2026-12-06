@@ -51,6 +51,14 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.4" id="grasps-014">grasps 0.1.4<a class="anchor" aria-label="anchor" href="#grasps-014"></a></h2>
 <ul><li>Moved <code>membership</code> and <code>penalty</code> ahead of <code>n</code> in the <code><a href="../reference/grasps.html">grasps()</a></code> signature. The sample size is inferred for observation matrices and still needs to be specified for covariance input. Use <code>n = ...</code> in calls that mix named and positional arguments. The previous fully positional order <code>grasps(X, n, membership, penalty)</code> is still accepted.</li>
+<li>Added the capped-L1 (<code>"capped"</code>), seamless-L0 (<code>"selo"</code>), and SICA (<code>"sica"</code>) penalties for element-wise and group-wise regularization. Their default <code>gamma</code> values are 0.1, 0.01, and 1, respectively.</li>
+<li>Normalized the log-sum penalty (<code>"lsp"</code>) so its value at unit magnitude equals <code>lambda</code>. At fixed <code>lambda</code> and <code>gamma</code>, this also changes the LLA weights and can change the fitted estimates.</li>
+<li>Warm-started ADMM from the previous weighted subproblem beginning with the second step of iterative LLA.</li>
+<li>Added <code>assess_prec_est(est, truth)</code> to evaluate fitted <code>grasps</code> objects or precision matrices against a reference matrix. The existing <code><a href="../reference/assess_prec_est.html">performance()</a></code> interface remains available.</li>
+<li>Updated <code><a href="../reference/prec_to_adj.html">prec_to_adj()</a></code> to accept fitted <code>grasps</code> objects directly.</li>
+<li>Fitted <code>grasps</code> objects now include <code>penalty</code> and <code>n</code> fields. A new compact print method reports the penalty, dimensions, selected tuning parameters, and ADMM convergence status. Iterative LLA fits also report outer convergence status.</li>
+<li>Made <code>ggforce</code> optional for penalty plots. It is required for zoomed plots. Updated the axis labels to match the notation in the vignette.</li>
+<li>Replaced the README’s <code><a href="https://rdrr.io/pkg/MASS/man/mvrnorm.html" class="external-link">MASS::mvrnorm()</a></code> example with base R simulation and removed <code>MASS</code> from the suggested packages.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.3" id="grasps-013">grasps 0.1.3<a class="anchor" aria-label="anchor" href="#grasps-013"></a></h2><p class="text-muted">CRAN release: 2026-11-13</p>

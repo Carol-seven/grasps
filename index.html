@@ -188,8 +188,7 @@
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span></span>
 <span><span class="co">## n-by-p data matrix</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="http://www.stats.ox.ac.uk/pub/MASS4/" class="external-link">MASS</a></span><span class="op">)</span></span>
-<span><span class="va">X</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/MASS/man/mvrnorm.html" class="external-link">mvrnorm</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">20</span>, mu <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">30</span><span class="op">)</span>, Sigma <span class="op">=</span> <span class="va">sim</span><span class="op">$</span><span class="va">Sigma</span><span class="op">)</span></span>
+<span><span class="va">X</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">20</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">ncol</a></span><span class="op">(</span><span class="va">sim</span><span class="op">$</span><span class="va">Sigma</span><span class="op">)</span><span class="op">)</span>, nrow <span class="op">=</span> <span class="fl">20</span><span class="op">)</span> <span class="op"><a href="https://rdrr.io/r/base/matmult.html" class="external-link">%*%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/chol.html" class="external-link">chol</a></span><span class="op">(</span><span class="va">sim</span><span class="op">$</span><span class="va">Sigma</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co">## precision matrix: adaptive lasso; BIC</span></span>
 <span><span class="va">prec</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/grasps.html">grasps</a></span><span class="op">(</span>X <span class="op">=</span> <span class="va">X</span>, membership <span class="op">=</span> <span class="va">sim</span><span class="op">$</span><span class="va">membership</span>, penalty <span class="op">=</span> <span class="st">"adapt"</span>, crit <span class="op">=</span> <span class="st">"BIC"</span><span class="op">)</span></span>
@@ -202,19 +201,19 @@
 <span><span class="co">## performance</span></span>
 <span><span class="fu"><a href="reference/assess_prec_est.html">performance</a></span><span class="op">(</span>hatOmega <span class="op">=</span> <span class="va">prec</span><span class="op">$</span><span class="va">hatOmega</span>, Omega <span class="op">=</span> <span class="va">sim</span><span class="op">$</span><span class="va">Omega</span><span class="op">)</span></span>
 <span><span class="co">#&gt;      measure    value</span></span>
-<span><span class="co">#&gt; 1   sparsity   0.8414</span></span>
-<span><span class="co">#&gt; 2  Frobenius  24.9290</span></span>
-<span><span class="co">#&gt; 3         KL   8.5430</span></span>
-<span><span class="co">#&gt; 4  quadratic 115.7146</span></span>
-<span><span class="co">#&gt; 5   spectral  12.8539</span></span>
-<span><span class="co">#&gt; 6         TP  21.0000</span></span>
-<span><span class="co">#&gt; 7         TN 339.0000</span></span>
-<span><span class="co">#&gt; 8         FP  48.0000</span></span>
-<span><span class="co">#&gt; 9         FN  27.0000</span></span>
-<span><span class="co">#&gt; 10       TPR   0.4375</span></span>
-<span><span class="co">#&gt; 11       FPR   0.1240</span></span>
-<span><span class="co">#&gt; 12        F1   0.3590</span></span>
-<span><span class="co">#&gt; 13       MCC   0.2688</span></span>
+<span><span class="co">#&gt; 1   sparsity   0.7908</span></span>
+<span><span class="co">#&gt; 2  Frobenius  25.4241</span></span>
+<span><span class="co">#&gt; 3         KL   7.9535</span></span>
+<span><span class="co">#&gt; 4  quadratic 128.2519</span></span>
+<span><span class="co">#&gt; 5   spectral  10.9768</span></span>
+<span><span class="co">#&gt; 6         TP  27.0000</span></span>
+<span><span class="co">#&gt; 7         TN 323.0000</span></span>
+<span><span class="co">#&gt; 8         FP  64.0000</span></span>
+<span><span class="co">#&gt; 9         FN  21.0000</span></span>
+<span><span class="co">#&gt; 10       TPR   0.5625</span></span>
+<span><span class="co">#&gt; 11       FPR   0.1654</span></span>
+<span><span class="co">#&gt; 12        F1   0.3885</span></span>
+<span><span class="co">#&gt; 13       MCC   0.3059</span></span>
 <span></span>
 <span><span class="co">## adjacency matrix: diagonal = 0; raw partial correlations;</span></span>
 <span><span class="co">##                   no thresholding; weighted network</span></span>
