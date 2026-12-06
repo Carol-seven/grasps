@@ -6,9 +6,9 @@
 \usage{
 grasps(
   X,
-  n = nrow(X),
   membership,
   penalty,
+  n = nrow(X),
   diag.ind = TRUE,
   diag.grp = TRUE,
   diag.include = FALSE,
@@ -47,15 +47,6 @@ Covariance input must be positive semidefinite with positive diagonal entries;
 data columns must have positive sample variances.
 Symmetric matrices are interpreted as covariance input.}
 
-\item{n}{An integer (default = \code{nrow(X)}) specifying the sample size.
-\enumerate{
-\item For an \eqn{n \times p} data matrix, it defaults to \code{nrow(X)} and,
-if supplied, must equal \code{nrow(X)}.
-\item For a \eqn{p \times p} sample covariance matrix, it must be supplied
-explicitly.
-}
-In either case, \code{n} must be at least 2.}
-
 \item{membership}{A numeric vector specifying the group membership.
 Its length must equal the dimension \eqn{p}.
 Labels must be finite, non-missing integer values; consecutive labels are not
@@ -88,6 +79,15 @@ Available options include:
 \item "sica": Smooth integration of counting and absolute deviation
 \insertCite{lv2009unified}{grasps}.
 }}
+
+\item{n}{An integer (default = \code{nrow(X)}) specifying the sample size.
+\enumerate{
+\item For an \eqn{n \times p} data matrix, it defaults to \code{nrow(X)} and,
+if supplied, must equal \code{nrow(X)}.
+\item For a \eqn{p \times p} sample covariance matrix, it must be supplied
+explicitly.
+}
+In either case, \code{n} must be at least 2.}
 
 \item{diag.ind}{A logical value (default = TRUE) specifying whether to
 penalize the diagonal elements.}

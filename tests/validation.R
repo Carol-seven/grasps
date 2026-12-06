@@ -178,9 +178,12 @@ valid <- with_warnings(fit(X = matrix(1, 2, 2), membership = c(-2L, 7L),
                            gamma = "ignored", nlambda = NA,
                            lambda.min.ratio = -1, tol.lambda = 0))
 stopifnot(valid$result$converged, length(valid$messages) == 0L)
-raw <- grasps(X, membership = 1:2, penalty = "lasso", lambda = 0.1, alpha = 0.5)
-covariance <- fit(X = crossprod(scale(X, scale = FALSE)) / nrow(X), n = nrow(X))
-stopifnot(isTRUE(all.equal(raw$hatOmega, covariance$hatOmega)))
+raw <- grasps(X, 1:2, "lasso", lambda = 0.1, alpha = 0.5)
+S <- crossprod(scale(X, scale = FALSE)) / nrow(X)
+covariance <- grasps(S, 1:2, "lasso", n = nrow(X), lambda = 0.1, alpha = 0.5)
+legacy <- grasps(S, nrow(X), 1:2, "lasso", lambda = 0.1, alpha = 0.5)
+stopifnot(isTRUE(all.equal(raw$hatOmega, covariance$hatOmega)),
+          identical(covariance, legacy))
 
 ## distinguish one-step from iterative LLA for scalar SCAD ---------------------
 

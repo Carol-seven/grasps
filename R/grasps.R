@@ -14,15 +14,6 @@
 #' data columns must have positive sample variances.
 #' Symmetric matrices are interpreted as covariance input.
 #'
-#' @param n An integer (default = \code{nrow(X)}) specifying the sample size.
-#' \enumerate{
-#' \item For an \eqn{n \times p} data matrix, it defaults to \code{nrow(X)} and,
-#' if supplied, must equal \code{nrow(X)}.
-#' \item For a \eqn{p \times p} sample covariance matrix, it must be supplied
-#' explicitly.
-#' }
-#' In either case, \code{n} must be at least 2.
-#'
 #' @param membership A numeric vector specifying the group membership.
 #' Its length must equal the dimension \eqn{p}.
 #' Labels must be finite, non-missing integer values; consecutive labels are not
@@ -55,6 +46,15 @@
 #' \item "sica": Smooth integration of counting and absolute deviation
 #' \insertCite{lv2009unified}{grasps}.
 #' }
+#'
+#' @param n An integer (default = \code{nrow(X)}) specifying the sample size.
+#' \enumerate{
+#' \item For an \eqn{n \times p} data matrix, it defaults to \code{nrow(X)} and,
+#' if supplied, must equal \code{nrow(X)}.
+#' \item For a \eqn{p \times p} sample covariance matrix, it must be supplied
+#' explicitly.
+#' }
+#' In either case, \code{n} must be at least 2.
 #'
 #' @param diag.ind A logical value (default = TRUE) specifying whether to
 #' penalize the diagonal elements.
@@ -308,7 +308,7 @@
 #'
 #' @export
 
-grasps <- function(X, n = nrow(X), membership, penalty,
+grasps <- function(X, membership, penalty, n = nrow(X),
                    diag.ind = TRUE, diag.grp = TRUE, diag.include = FALSE,
                    lambda = NULL, alpha = NULL, gamma = NULL, initial = "lasso",
                    nlambda = 10, lambda.min.ratio = 0.01,
@@ -317,6 +317,15 @@ grasps <- function(X, n = nrow(X), membership, penalty,
                    rho = 2, tau.incr = 2, tau.decr = 2, nu = 10,
                    tol.abs = 1e-04, tol.rel = 1e-04, maxiter = 1e+04,
                    crit = "BIC", kfold = 5, ebic.tuning = 0.5) {
+
+  ## Accept the previous positional order: X, n, membership, penalty.
+  if (!missing(n) && !missing(penalty) && is.numeric(penalty) && is.character(n) &&
+      !any(c("n", "penalty") %in% names(sys.call()))) {
+    sample_size <- membership
+    membership <- penalty
+    penalty <- n
+    n <- sample_size
+  }
 
   ## Validate the input matrix and sample size ---------------------------------
 
